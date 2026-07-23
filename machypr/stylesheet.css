@@ -1,0 +1,39 @@
+/*
+ * MacHypr — GNOME Shell Extension Stylesheet
+ *
+ * This file provides base CSS classes consumed by MacHypr's GNOME Shell overlay
+ * actors (window borders, gap indicators, overlays, etc.).
+ *
+ * Design philosophy:
+ *   - Do NOT include GTK4/LibAdwaita widget styles here.
+ *   - This file is loaded by the GNOME Shell compositor process.
+ *   - Keep selectors sparse and performant.
+ *   - Future versions will expand classes as features are implemented.
+ *
+ * Versions:
+ *   v0.1 — Core framework only. No visual elements yet.
+ *   v0.2 — Gap overlay classes will be added.
+ *   v0.3 — Border overlay classes will be added.
+ */
+
+/* ============================================================
+   MacHypr Root Variables
+   These CSS custom properties will be programmatically updated
+   by the extension when settings change.
+   ============================================================ */
+
+/* Placeholder namespace class used for future actor styling.
+   Applied to all MacHypr-owned St.Widget actors. */
+.machypr-actor {
+    /* Intentionally empty. Populated in v0.2+ */
+}
+
+/* Window border overlay — populated in v0.3 */
+.machypr-border {
+    /* Intentionally empty. Populated in v0.3 */
+}
+
+/* Gap overlay indicator — populated in v0.2 */
+.machypr-gap {
+    /* Intentionally empty. Populated in v0.2 */
+}

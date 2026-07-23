@@ -1,0 +1,13 @@
+{
+  "name": "MacHypr",
+  "description": "A beautiful, modular GNOME Shell extension inspired by Hyprland, macOS, and Windows 11. Adds outer gaps, animated window borders, custom shadows, wallpaper blur, workspace improvements, and a developer dashboard — all without replacing GNOME.",
+  "uuid": "machypr@machypr.org",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.machypr",
+  "version": 1
+}

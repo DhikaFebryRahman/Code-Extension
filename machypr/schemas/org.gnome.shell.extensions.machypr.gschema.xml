@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MacHypr GSettings Schema
+  Schema ID: org.gnome.shell.extensions.machypr
+
+  This file defines the complete configuration key hierarchy for MacHypr.
+  Keys are grouped by feature area matching the version roadmap:
+
+    Global      — Debug mode and log level  (v0.1)
+    Gaps        — Outer gap configuration   (v0.2)
+    Borders     — Window border styles      (v0.3)
+    Shadows     — Window shadow styles      (v0.4)
+    Wallpaper   — Wallpaper blur settings   (v0.5)
+    Animations  — Window animations         (v0.6)
+    Windows     — Per-window rules          (v0.7)
+    Developer   — Developer dashboard       (v0.8)
+    Workspace   — Workspace improvements    (v0.9)
+
+  Important:
+    - Existing keys MUST NEVER be renamed or removed under any circumstances.
+    - Deprecate keys by keeping them and noting [DEPRECATED] in the summary.
+    - Always provide a sensible default value.
+    - Type choices: b=boolean, i=integer, d=double, s=string.
+-->
+<schemalist>
+  <schema id="org.gnome.shell.extensions.machypr"
+          path="/org/gnome/shell/extensions/machypr/">
+
+    <!-- ============================================================
+         GLOBAL — Core extension behavior (v0.1)
+         ============================================================ -->
+
+    <key name="extension-enabled" type="b">
+      <default>true</default>
+      <summary>Enable MacHypr</summary>
+      <description>
+        Master switch for the extension. Disabling this puts MacHypr into safe-mode,
+        disabling all features instantly.
+      </description>
+    </key>
+
+    <key name="debug-mode" type="b">
+      <default>false</default>
+      <summary>Enable debug logging</summary>
+      <description>
+        When enabled, MacHypr emits verbose DEBUG-level log entries to the
+        GNOME Shell journal (journalctl). Disable in production to eliminate
+        all CPU and I/O overhead from logging.
+      </description>
+    </key>
+
+    <key name="log-level" type="s">
+      <choices>
+        <choice value="DEBUG"/>
+        <choice value="INFO"/>
+        <choice value="WARN"/>
+        <choice value="ERROR"/>
+      </choices>
+      <default>'INFO'</default>
+      <summary>Minimum log severity level</summary>
+      <description>
+        Controls the minimum severity of messages emitted to journalctl.
+        Messages below this threshold are silently discarded.
+        DEBUG: all messages. INFO: informational and above. WARN: warnings and errors. ERROR: errors only.
+      </description>
+    </key>
+
+    <!-- ============================================================
+         GAPS — Outer window gaps (v0.2)
+         ============================================================ -->
+
+    <key name="gaps-enabled" type="b">
+      <default>false</default>
+      <summary>Enable outer window gaps</summary>
+      <description>
+        When enabled, maximized windows are shrunk to leave a configurable
+        gap around every edge of the monitor. Requires v0.2.
+      </description>
+    </key>
+
+    <key name="gaps-size" type="i">
+      <range min="0" max="64"/>
+      <default>8</default>
+      <summary>Outer gap size in pixels</summary>
+      <description>
+        The size in pixels of the gap left between maximized window frames
+        and monitor edges. Applies uniformly to all edges. Range: 0–64 px.
+      </description>
+    </key>
+
+    <key name="gaps-top" type="i">
+      <range min="0" max="64"/>
+      <default>8</default>
+      <summary>Top gap override in pixels</summary>
+      <description>
+        Per-edge override for the top gap. When set to 0, the global gaps-size value is used.
+      </description>
+    </key>
+
+    <key name="gaps-bottom" type="i">
+      <range min="0" max="64"/>
+      <default>8</default>
+      <summary>Bottom gap override in pixels</summary>
+      <description>Per-edge override for the bottom gap.</description>
+    </key>
+
+    <key name="gaps-left" type="i">
+      <range min="0" max="64"/>
+      <default>8</default>
+      <summary>Left gap override in pixels</summary>
+      <description>Per-edge override for the left gap.</description>
+    </key>
+
+    <key name="gaps-right" type="i">
+      <range min="0" max="64"/>
+      <default>8</default>
+      <summary>Right gap override in pixels</summary>
+      <description>Per-edge override for the right gap.</description>
+    </key>
+
+    <!-- ============================================================
+         BORDERS — Window border styles (v0.3)
+         ============================================================ -->
+
+    <key name="borders-enabled" type="b">
+      <default>false</default>
+      <summary>Enable custom window borders</summary>
+      <description>Renders a styled border around active and inactive windows. Requires v0.3.</description>
+    </key>
+
+    <key name="borders-width" type="i">
+      <range min="1" max="8"/>
+      <default>2</default>
+      <summary>Border width in pixels</summary>
+      <description>Thickness of the window border in pixels.</description>
+    </key>
+
+    <key name="borders-radius" type="i">
+      <range min="0" max="24"/>
+      <default>8</default>
+      <summary>Border corner radius in pixels</summary>
+      <description>Corner rounding radius applied to the border overlay.</description>
+    </key>
+
+    <key name="borders-active-color" type="s">
+      <default>'#89b4fa'</default>
+      <summary>Active window border color (CSS hex or rgba)</summary>
+      <description>
+        Color applied to the border of the currently focused window.
+        Accepts CSS hex (#RRGGBB), rgba(r,g,b,a) or named colors.
+      </description>
+    </key>
+
+    <key name="borders-inactive-color" type="s">
+      <default>'#313244'</default>
+      <summary>Inactive window border color (CSS hex or rgba)</summary>
+      <description>Color applied to borders of unfocused windows.</description>
+    </key>
+
+    <key name="borders-animated" type="b">
+      <default>false</default>
+      <summary>Enable animated border glow</summary>
+      <description>Applies a subtle animation effect to the active window border.</description>
+    </key>
+
+    <!-- ============================================================
+         SHADOWS — Window shadow styles (v0.4)
+         ============================================================ -->
+
+    <key name="shadows-enabled" type="b">
+      <default>false</default>
+      <summary>Enable custom window shadows</summary>
+      <description>Renders custom drop shadows beneath window frames. Requires v0.4.</description>
+    </key>
+
+    <key name="shadows-opacity" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.6</default>
+      <summary>Shadow opacity (0.0–1.0)</summary>
+      <description>Controls the transparency of custom window shadows.</description>
+    </key>
+
+    <key name="shadows-blur" type="i">
+      <range min="0" max="64"/>
+      <default>20</default>
+      <summary>Shadow blur radius in pixels</summary>
+      <description>Gaussian blur radius applied to the shadow layer.</description>
+    </key>
+
+    <key name="shadows-spread" type="i">
+      <range min="0" max="32"/>
+      <default>4</default>
+      <summary>Shadow spread in pixels</summary>
+      <description>Expands or contracts the shadow size beyond the window frame boundary.</description>
+    </key>
+
+    <!-- ============================================================
+         WALLPAPER — Dynamic wallpaper blur (v0.5)
+         ============================================================ -->
+
+    <key name="wallpaper-blur-enabled" type="b">
+      <default>false</default>
+      <summary>Enable dynamic wallpaper blur</summary>
+      <description>
+        Blurs the desktop wallpaper when application windows are visible.
+        Clears blur when no windows are active. Requires v0.5.
+      </description>
+    </key>
+
+    <key name="wallpaper-blur-radius" type="i">
+      <range min="0" max="100"/>
+      <default>20</default>
+      <summary>Wallpaper blur radius</summary>
+      <description>
+        Intensity of the blur applied to the wallpaper background.
+        Higher values produce heavier blur.
+      </description>
+    </key>
+
+    <key name="wallpaper-dim" type="d">
+      <range min="0.0" max="1.0"/>
+      <default>0.3</default>
+      <summary>Wallpaper dim level (0.0–1.0)</summary>
+      <description>
+        Darkens the wallpaper overlay when windows are visible.
+        0.0 = no dimming. 1.0 = fully black.
+      </description>
+    </key>
+
+    <key name="wallpaper-blur-overview" type="b">
+      <default>true</default>
+      <summary>Blur wallpaper in Overview</summary>
+      <description>Applies blur to workspace backgrounds while in the GNOME Overview.</description>
+    </key>
+
+    <!-- ============================================================
+         ANIMATIONS — Window animations (v0.6)
+         ============================================================ -->
+
+    <key name="animations-enabled" type="b">
+      <default>false</default>
+      <summary>Enable custom window animations</summary>
+      <description>Overrides GNOME Shell's default window open/close animations. Requires v0.6.</description>
+    </key>
+
+    <key name="animations-speed" type="d">
+      <range min="0.1" max="2.0"/>
+      <default>1.0</default>
+      <summary>Animation speed multiplier</summary>
+      <description>
+        Scales animation duration. 1.0 = default speed. 0.5 = twice as fast. 2.0 = twice as slow.
+      </description>
+    </key>
+
+    <key name="animations-open-style" type="s">
+      <choices>
+        <choice value="fade"/>
+        <choice value="scale"/>
+        <choice value="slide"/>
+        <choice value="zoom"/>
+        <choice value="macos"/>
+        <choice value="hyprland"/>
+      </choices>
+      <default>'fade'</default>
+      <summary>Window open animation style</summary>
+      <description>The animation played when a new window is opened.</description>
+    </key>
+
+    <key name="animations-close-style" type="s">
+      <choices>
+        <choice value="fade"/>
+        <choice value="scale"/>
+        <choice value="slide"/>
+        <choice value="zoom"/>
+        <choice value="macos"/>
+        <choice value="hyprland"/>
+      </choices>
+      <default>'fade'</default>
+      <summary>Window close animation style</summary>
+      <description>The animation played when a window is closed.</description>
+    </key>
+
+    <!-- ============================================================
+         WINDOWS — Per-application rules (v0.7)
+         ============================================================ -->
+
+    <key name="window-rules-enabled" type="b">
+      <default>false</default>
+      <summary>Enable per-application window rules</summary>
+      <description>
+        When enabled, MacHypr applies per-application overrides for opacity,
+        border color, floating mode, centering, and more. Requires v0.7.
+      </description>
+    </key>
+
+    <key name="window-rules-json" type="s">
+      <default>'[]'</default>
+      <summary>Per-application rules (JSON array)</summary>
+      <description>
+        A JSON-encoded array of window rule objects. Each rule can override
+        opacity, border color, border width, floating, centering, size and
+        position memory, blur and gap exclusion.
+        Format: [{"app_id": "firefox", "opacity": 0.95, "border_color": "#ff0000"}]
+      </description>
+    </key>
+
+    <!-- ============================================================
+         DEVELOPER — Developer dashboard widget (v0.8)
+         ============================================================ -->
+
+    <key name="developer-enabled" type="b">
+      <default>false</default>
+      <summary>Enable developer dashboard widget</summary>
+      <description>
+        Adds a system monitoring widget to the top bar displaying CPU, RAM,
+        Disk, GPU, Docker, Node, PostgreSQL, MySQL, Git branch and VPN state.
+        Requires v0.8.
+      </description>
+    </key>
+
+    <key name="developer-show-cpu" type="b">
+      <default>true</default>
+      <summary>Show CPU usage in developer widget</summary>
+      <description>Displays real-time CPU utilization percentage.</description>
+    </key>
+
+    <key name="developer-show-ram" type="b">
+      <default>true</default>
+      <summary>Show RAM usage in developer widget</summary>
+      <description>Displays current RAM usage.</description>
+    </key>
+
+    <key name="developer-show-disk" type="b">
+      <default>false</default>
+      <summary>Show disk usage in developer widget</summary>
+      <description>Displays disk I/O or used/total disk space.</description>
+    </key>
+
+    <key name="developer-show-gpu" type="b">
+      <default>false</default>
+      <summary>Show GPU usage in developer widget</summary>
+      <description>Displays GPU utilization percentage (requires compatible GPU driver).</description>
+    </key>
+
+    <key name="developer-show-docker" type="b">
+      <default>false</default>
+      <summary>Show Docker status in developer widget</summary>
+      <description>Displays running Docker container count.</description>
+    </key>
+
+    <key name="developer-show-git" type="b">
+      <default>false</default>
+      <summary>Show Git branch in developer widget</summary>
+      <description>Displays the current Git branch name for the active project directory.</description>
+    </key>
+
+    <key name="developer-show-vpn" type="b">
+      <default>false</default>
+      <summary>Show VPN status in developer widget</summary>
+      <description>Displays active VPN connection name or "disconnected" state.</description>
+    </key>
+
+    <key name="developer-refresh-interval" type="i">
+      <range min="1" max="60"/>
+      <default>3</default>
+      <summary>Developer widget refresh interval (seconds)</summary>
+      <description>
+        How often the developer widget polls system metrics.
+        Lower values are more responsive but consume more CPU.
+        Recommended: 3–5 seconds.
+      </description>
+    </key>
+
+    <!-- ============================================================
+         WORKSPACE — Workspace improvements (v0.9)
+         ============================================================ -->
+
+    <key name="workspace-indicator-enabled" type="b">
+      <default>false</default>
+      <summary>Enable workspace indicator widget</summary>
+      <description>Displays a visual workspace indicator in the top bar. Requires v0.9.</description>
+    </key>
+
+    <key name="workspace-names-enabled" type="b">
+      <default>false</default>
+      <summary>Enable custom workspace names</summary>
+      <description>Allows assigning custom names to each workspace. Requires v0.9.</description>
+    </key>
+
+    <key name="workspace-names" type="as">
+      <default>['1', '2', '3', '4', '5', '6', '7', '8', '9']</default>
+      <summary>Workspace names (Array of strings)</summary>
+      <description>
+        An array of workspace name strings. The index of each string corresponds
+        to the workspace index (0-based). Example: ["dev", "web", "chat", "misc"].
+      </description>
+    </key>
+
+    <key name="workspace-preview-enabled" type="b">
+      <default>false</default>
+      <summary>Enable workspace previews</summary>
+      <description>Renders thumbnail previews of workspaces in the indicator widget. Requires v0.9.</description>
+    </key>
+
+  </schema>
+</schemalist>
